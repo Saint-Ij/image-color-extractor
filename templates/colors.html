@@ -3,15 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Colors</title>
-    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.0.1.min.js"></script>
+    <title>Your Palette — Imhoteb</title>
+    <meta name="description" content="The dominant colors extracted from your image, ready to copy as hex values.">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.5' stop-color='%23bf5af2'/%3E%3Cstop offset='1' stop-color='%23ff375f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
-
 <body>
-    <a href="{{ url_for('index') }}">Home</a>
-    <h1 style="text-align:center;">Image Colors</h1>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Imhoteb
+            </a>
+            <a class="nav-link" href="{{ url_for('index') }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m11 6-6 6 6 6"></path>
+                </svg>
+                New Image
+            </a>
+        </nav>
+    </header>
 
-   {{ graph_html | safe }}
+    <main>
+        <section class="results-hero">
+            <div class="container">
+                <p class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    Imhoteb · Results
+                </p>
+                <h1 class="display-title">Your Palette</h1>
+                <p class="hero-sub">
+                    The colors Imhoteb found in your image, ready for your next project.
+                </p>
+            </div>
+        </section>
 
+        <div class="container">
+            <div class="results-grid">
+                <section class="panel" aria-labelledby="distribution-title">
+                    <div class="panel-header">
+                        <h2 id="distribution-title">Color distribution</h2>
+                        <p>Hover or tap a slice to see its hex label.</p>
+                    </div>
+                    <div class="chart-wrap">
+                        {{ graph_html | safe }}
+                    </div>
+                </section>
+
+                <aside class="panel" aria-labelledby="palette-title">
+                    <div class="panel-header">
+                        <h2 id="palette-title">Hex values</h2>
+                        <p>Click a color to copy its hex code.</p>
+                    </div>
+                    <p class="palette-empty" id="palette-empty">Reading colors…</p>
+                    <div class="palette-list" id="palette-list"></div>
+                </aside>
+            </div>
+
+            <div class="results-actions">
+                <a class="btn btn-primary btn-large" href="{{ url_for('index') }}">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5"></path>
+                        <path d="m11 6-6 6 6 6"></path>
+                    </svg>
+                    <span>Extract another image</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Imhoteb — Image Color Extractor</p>
+            <p>Built with Flask &amp; Plotly</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
