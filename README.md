@@ -2,6 +2,10 @@
 
 A Flask web application that extracts dominant colors from uploaded images and displays them in an interactive sunburst chart visualization.
 
+## Live Demo
+
+[View the Deployed Application](https://imhoteb.onrender.com/)
+
 ## Features
 
 - Upload images in various formats (PNG, JPG, JPEG, etc.)
@@ -24,18 +28,21 @@ A Flask web application that extracts dominant colors from uploaded images and d
 ## Installation
 
 ### Prerequisites
+
 - Python 3.7 or higher
 - pip (Python package installer)
 
 ### Setup Instructions
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd image_color_extractor
    ```
 
 2. **Create a virtual environment** (recommended)
+
    ```bash
    python -m venv .venv
    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
@@ -51,11 +58,13 @@ A Flask web application that extracts dominant colors from uploaded images and d
 ### Running the Application
 
 1. **Start the Flask development server**
+
    ```bash
    python main.py
    ```
 
 2. **Open your web browser** and navigate to:
+
    ```
    http://localhost:5000
    ```
@@ -103,18 +112,15 @@ image_color_extractor/
 
 ## Dependencies
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| flask | Latest | Web framework |
-| extcolors | Latest | Color extraction from images |
-| webcolors | Latest | Color format conversion |
-| pillow | Latest | Image processing |
-| plotly | Latest | Interactive visualizations |
-| pandas | Latest | Data manipulation |
-| gunicorn | Latest | Production WSGI server |
-
-
-
+| Package   | Version | Purpose                      |
+| --------- | ------- | ---------------------------- |
+| flask     | Latest  | Web framework                |
+| extcolors | Latest  | Color extraction from images |
+| webcolors | Latest  | Color format conversion      |
+| pillow    | Latest  | Image processing             |
+| plotly    | Latest  | Interactive visualizations   |
+| pandas    | Latest  | Data manipulation            |
+| gunicorn  | Latest  | Production WSGI server       |
 
 ## License
 
